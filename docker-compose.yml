@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  kheavyhash:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    container_name: kheavyhash-dev
+    user: "1000:1000"  # Use non-root user for VS Code/Cursor compatibility
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/dist
+    environment:
+      - NODE_ENV=development
+    stdin_open: true
+    tty: true
+    working_dir: /app
+    command: sh -c "pnpm install && pnpm exec husky install || true && tail -f /dev/null"

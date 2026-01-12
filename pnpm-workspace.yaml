@@ -1,0 +1,4 @@
+# pnpm workspace configuration with strict dependency builds for security
+# See: https://pnpm.io/pnpm-workspace_yaml
+# Security: https://pnpm.io/npmrc#strict-dep-builds
+strictDepBuilds: true

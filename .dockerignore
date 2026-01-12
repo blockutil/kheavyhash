@@ -1,0 +1,14 @@
+node_modules
+dist
+coverage
+.git
+.github
+.vscode
+.idea
+*.log
+.env
+.env.local
+pnpm-lock.yaml
+.pnpm-store
+.turbo
+.DS_Store

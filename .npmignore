@@ -1,0 +1,50 @@
+# Source files
+src/
+test/
+scripts/
+*.test.ts
+*.spec.ts
+*.sh
+
+# Configuration files
+*.config.ts
+*.config.js
+tsconfig.json
+vitest.config.ts
+tsup.config.ts
+.eslintrc.json
+.prettierrc.json
+.prettierignore
+
+# Development files
+.git/
+.gitignore
+.github/
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# CI/CD
+.github/
+
+# Documentation (keep README.md and LICENSE)
+docs/
+
+# IDE
+.vscode/
+.idea/
+
+# Testing
+coverage/
+.nyc_output/
+
+# Other
+.pnpm-store/
+.turbo/
+pnpm-workspace.yaml
+.npmrc
+
+# Husky
+.husky/

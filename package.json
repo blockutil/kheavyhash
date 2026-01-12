@@ -1,0 +1,84 @@
+{
+  "name": "@blockutil/kheavyhash",
+  "version": "0.1.0",
+  "description": "TypeScript/JavaScript implementation of the KHeavyHash algorithm compatible with the Go reference implementation",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_LICENSES.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint src --ext .ts,.js",
+    "lint:fix": "eslint src test --ext .ts,.js --fix",
+    "format": "prettier --write \"**/*.{ts,js,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,js,json,md}\"",
+    "type-check": "tsc --noEmit",
+    "clean": "rm -rf dist node_modules .turbo",
+    "prepare": "husky install",
+    "prepublishOnly": "pnpm run build && pnpm run test && pnpm run lint",
+    "commit": "cz",
+    "test:compare": "tsx scripts/compare-with-go.ts",
+    "test:iterations": "tsx scripts/test-iterations.ts"
+  },
+  "keywords": [
+    "kheavyhash",
+    "hash",
+    "cryptography",
+    "mining",
+    "kaspa",
+    "zorkcoin",
+    "zork-network",
+    "proof-of-work"
+  ],
+  "author": "Zork Network Developers",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/blockutil/kheavyhash.git"
+  },
+  "bugs": {
+    "url": "https://github.com/blockutil/kheavyhash/issues"
+  },
+  "homepage": "https://github.com/blockutil/kheavyhash#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^18.6.0",
+    "@commitlint/config-conventional": "^18.6.0",
+    "@types/node": "^20.11.5",
+    "@typescript-eslint/eslint-plugin": "^6.19.0",
+    "@typescript-eslint/parser": "^6.19.0",
+    "@vitest/coverage-v8": "^1.2.0",
+    "commitizen": "^4.3.0",
+    "cz-conventional-changelog": "^3.3.0",
+    "eslint": "^8.56.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-vitest": "^0.4.0",
+    "husky": "^9.0.10",
+    "lint-staged": "^15.2.0",
+    "prettier": "^3.2.4",
+    "tsx": "^4.7.0",
+    "tsup": "^8.0.1",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.0"
+  },
+  "dependencies": {}
+}
