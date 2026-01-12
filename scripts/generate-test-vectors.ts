@@ -57,4 +57,3 @@ for (const testCase of testCases) {
 
 console.log('\nCopy the output values into test/kheavyhash.test.ts');
 console.log('and compare with Go reference implementation outputs.');
-

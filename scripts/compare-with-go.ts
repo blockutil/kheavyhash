@@ -138,8 +138,8 @@ func main() {
     if (errorMsg.includes('no required module') || errorMsg.includes('go.mod')) {
       throw new Error(
         `Go module error: ${errorMsg}\n` +
-        'Please ensure you can access github.com/bcutil/kheavyhash.\n' +
-        'Try: go get github.com/bcutil/kheavyhash'
+          'Please ensure you can access github.com/bcutil/kheavyhash.\n' +
+          'Try: go get github.com/bcutil/kheavyhash'
       );
     }
     throw new Error(`Failed to run Go implementation: ${errorMsg}`);
@@ -191,7 +191,9 @@ function compareImplementations() {
           failCount++;
         }
       } catch (error) {
-        console.log(`Go:         [ERROR: ${error instanceof Error ? error.message : String(error)}]`);
+        console.log(
+          `Go:         [ERROR: ${error instanceof Error ? error.message : String(error)}]`
+        );
         console.log('✗ SKIPPED (Go not available)\n');
       }
     } catch (error) {
@@ -217,4 +219,3 @@ compareImplementations().catch((error) => {
   console.error('Fatal error:', error);
   process.exit(1);
 });
-

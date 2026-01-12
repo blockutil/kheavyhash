@@ -107,4 +107,3 @@ describe('KHeavyHash Test Vectors (Go Reference)', () => {
     });
   }
 });
-
