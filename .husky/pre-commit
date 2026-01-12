@@ -1,1 +1,9 @@
-npx --no -- lint-staged
+# Use direct binary path (node_modules/.bin is in PATH) or skip if not available
+if command -v lint-staged >/dev/null 2>&1; then
+  lint-staged
+elif [ -f "$(pwd)/node_modules/.bin/lint-staged" ]; then
+  "$(pwd)/node_modules/.bin/lint-staged"
+else
+  echo "Warning: lint-staged not found. Skipping pre-commit checks. Run 'pnpm install' to enable."
+  exit 0
+fi

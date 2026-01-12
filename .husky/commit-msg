@@ -1,1 +1,9 @@
-npx --no -- commitlint --edit ${1}
+# Use direct binary path (node_modules/.bin is in PATH) or skip if not available
+if command -v commitlint >/dev/null 2>&1; then
+  commitlint --edit "$1"
+elif [ -f "$(pwd)/node_modules/.bin/commitlint" ]; then
+  "$(pwd)/node_modules/.bin/commitlint" --edit "$1"
+else
+  echo "Warning: commitlint not found. Skipping commit message validation. Run 'pnpm install' to enable."
+  exit 0
+fi
